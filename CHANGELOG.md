@@ -6,6 +6,41 @@ Release history for Qivomo, newest first. Each entry describes what changed from
 
 ---
 
+## v1.5.0 — 2026-12-06
+
+**Added**
+
+- New **horizontal compensation assist**: while a mouse button is held, left-right movement is amplified so pulling the pointer back takes less effort. It does not detect a direction and is not auto-aim.
+- New **IME control**: type in-game even while the keyboard and mouse are exclusively captured.
+- New **sub-layouts**: several layouts per profile, switched with a key, renameable and deletable.
+- New **Chinese / English UI**: pick the language in Settings, effective immediately, no restart.
+- **Standard and Lite builds** are packaged separately and can be installed side by side; the Lite build ships separately.
+- A weekly **support reminder**: the dialog appears once on Fridays when you open the app, at most once per day, and it also shows for people who have already supported. It has a "Don't remind me again" option that turns it off for good.
+
+**Improved**
+
+- Desktop icons and web links highlight under the pointer again, exactly where the pointer is.
+- Hover targets the **arrow tip** instead of the icon's top-left corner, so links no longer light up before the pointer reaches them; fine adjustment is in Settings.
+- Importing a profile asks whether to **add a copy** or overwrite, instead of silently replacing what you have.
+- Exporting can target all profiles or a single one, and uses the system file picker.
+- Joystick gains a **fan-shaped** direction mode, and steppers accept typed values.
+- Key hints show only briefly on press, so the overlay no longer affects image quality.
+- The Settings page remembers where you left off.
+
+**Fixed**
+
+- Tapping the overlay menu or control details required two taps; now one is enough.
+- The left button did nothing at all after entering a game.
+- Mouse buttons were consumed by a profile on the desktop, leaving the system UI unresponsive.
+- One wireless receiver appeared as two entries in the device list.
+- The pointer could not reach the right and bottom screen edges.
+
+**Notes**
+
+- Signed with the same key as 1.4.6, so it installs over the top and your profiles are kept.
+- The oldest installable version is still 1.4.5; rolling back requires uninstalling first.
+
+
 ## v1.4.6 — 2026-11-03
 
 **Added**
@@ -243,7 +278,6 @@ Release history for Qivomo, newest first. Each entry describes what changed from
 
 - New **Settings** entry on the home screen, with a redesigned in-app settings page: navigation on the left on wide screens, category tabs on top on narrow ones, grouped cards for content.
 - Settings mirror the floating ball menu one-to-one; either place can change them.
-
 
 **Fixed**
 
