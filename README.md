@@ -8,9 +8,9 @@
 
 A local input-mapping tool for Android　·　No game-memory reading　·　No game files touched　·　Your data stays on-device
 
-[![Version](https://img.shields.io/badge/version-v1.5.0-4F7CAC?style=flat-square)](https://github.com/WeilerQi/Qivomo/releases)
+[![Version](https://img.shields.io/badge/version-v1.5.1-4F7CAC?style=flat-square)](https://github.com/WeilerQi/Qivomo/releases)
 [![Platform](https://img.shields.io/badge/Android-7.0%2B-3DDC84?style=flat-square&logo=android&logoColor=white)](#-requirements)
-[![Size](https://img.shields.io/badge/size-12.4%20MB-9C6ADE?style=flat-square)](https://github.com/WeilerQi/Qivomo/releases)
+[![Size](https://img.shields.io/badge/size-7.6%20MB-9C6ADE?style=flat-square)](https://github.com/WeilerQi/Qivomo/releases)
 [![License](https://img.shields.io/badge/license-proprietary%20%C2%B7%20local%20features%20free%20forever-555?style=flat-square)](#-about-this-repository)
 
 [**⬇️ Download the latest version**](https://github.com/WeilerQi/Qivomo/releases)　|　[Changelog](CHANGELOG.md)　|　[Disclaimer](DISCLAIMER.md)　|　[Report an issue](https://github.com/WeilerQi/Qivomo/issues)
@@ -25,7 +25,7 @@ A local input-mapping tool for Android　·　No game-memory reading　·　No g
 
 | Version | Size | Requires | Download |
 | --- | --- | --- | --- |
-| **v1.5.0** | 12.4 MB | Android 7.0+ | [**Download APK**](https://github.com/WeilerQi/Qivomo/releases/download/v1.5.0/Qivomo-v1.5.0.apk) |
+| **v1.5.1** | 7.6 MB | Android 7.0+ | [**Download APK**](https://github.com/WeilerQi/Qivomo/releases/download/v1.5.1/Qivomo-v1.5.1.apk) |
 
 > This release is the **Standard** build: it goes online only to check for updates and download the package, and the request carries nothing but the current version code.
 > A **Lite** build will be published separately; its permissions and network scope are described in its own release notes.
@@ -33,7 +33,7 @@ A local input-mapping tool for Android　·　No game-memory reading　·　No g
 > Only the signed release build is published. If a copy of Qivomo has been repackaged, re-signed or otherwise modified by a third party, it did not come from this project — do not install it.
 
 > ⚠️ **Upgrading from v1.4.5 to v1.4.6 requires a clean install.** v1.4.6 is signed with a new release key, and Android refuses to overwrite an app signed by a different key. Before uninstalling, export your configuration from the old build under **Settings → General → Export**; re-import it after installing v1.4.6.
-> From v1.4.6 onward every release shares the same key, so later upgrades install over the top as usual — **1.4.6 → 1.5.0 installs directly, and your profiles are kept**.
+> From v1.4.6 onward every release shares the same key, so later upgrades install over the top as usual — **1.4.6 → 1.5.1 installs directly, and your profiles are kept**.
 
 > On your phone, just tap the downloaded file to install. If Android warns about an unknown source, allow your browser or file manager to install unknown apps.
 > All previous builds are listed on the [**Releases page**](https://github.com/WeilerQi/Qivomo/releases).
@@ -172,7 +172,7 @@ Qivomo gets shell access through Shizuku. **Root is not required.**
 
 ## 🔒 Network & privacy
 
-- **Standard (current, v1.5.0)**: goes online only to check for updates and download the package — the request carries the current version code, no device identifiers or account. No other network requests are made.
+- **Standard (current, v1.5.1)**: goes online only to check for updates and download the package — the request carries the current version code, no device identifiers or account. No other network requests are made.
 - **Lite (published separately)**: aimed at the smallest possible permission set; see its own release notes for the exact scope.
 - **Data**: neither build collects or uploads profiles, settings, logs or usage data. Update packages are checked (sha256 + signature) before the system installer opens.
 - **Later**: existing local features stay free and will never be paywalled. Any future online service (cloud sync, online sharing) will be optional, explained separately and consented to separately.
@@ -251,6 +251,9 @@ Existing local features will stay free and will never be paywalled. If a future 
 
 ## 🗓️ Recent changes
 
+**v1.5.1** — 2026-12-09  
+New line-art board for the gamepad diagram, all 19 hotspots re-measured from the artwork; L3 / R3 split into their own hotspots, each stick bindable per direction; tap empty space to clear the selection; a spinning ring while calibrating waits for input; the wizard now walks through every button and can be finished early. Fixed: Settings jumping to the activation page on empty taps, an unknown device listed under mouse, LB / RB filling up like a water level.
+
 **v1.5.0** — 2026-12-06  
 Adds the horizontal compensation assist (amplifies left-right movement while a mouse button is held, so pulling the pointer back takes less effort), an IME control, sub-layouts and a Chinese/English UI; desktop icons and web links highlight under the pointer again, with hover now targeting the arrow tip; importing a profile asks whether to add a copy or overwrite; the joystick gains a fan-shaped direction mode. Fixes having to tap the overlay menu twice, the left button doing nothing after entering a game, and mouse buttons being consumed by a profile on the desktop.
 
@@ -280,7 +283,7 @@ Please search existing issues before opening a new one. To make a report actiona
 | Required | Details |
 | --- | --- |
 | Device and OS | e.g. Pixel 8 / Android 15 |
-| Qivomo version | Shown under Settings → About, e.g. `v1.5.0` |
+| Qivomo version | Shown under Settings → About, e.g. `v1.5.1` |
 | Shizuku version and how it was started | Wireless debugging / ADB / root |
 | Steps to reproduce | Which screen, what you tapped, what you expected, what happened |
 | Logs | Settings → General → Debugging → show key event log, screenshot is enough |
