@@ -6,6 +6,26 @@ Release history for Qivomo, newest first. Each entry describes what changed from
 
 ---
 
+## v1.5.1 — 2026-12-09
+
+**Improved**
+
+- The update-notes dialog scrolls now, so long notes can be read in full.
+- Updates are checked whenever you come back to the app, no restart needed.
+- The gamepad diagram uses a new board, with every key position aligned more accurately.
+- Left and right sticks can each be set to four directions.
+- L3 / R3 are now their own spots on the small pills beside each stick.
+- Tap any empty spot on the diagram to clear the selection.
+- Calibrating a key shows a small spinning ring while it waits for your input.
+- The gamepad wizard walks through every button instead of demanding four face keys, and it can be finished early.
+- Some breathing room above the diagram.
+
+**Fixed**
+
+- Settings no longer jumps to the activation page when you tap an empty spot.
+- The mouse section no longer lists an unrecognized device.
+- LB / RB light up instantly instead of filling up like a water level.
+
 ## v1.5.0 — 2026-12-06
 
 **Added**
