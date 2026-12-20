@@ -33,6 +33,8 @@ Release history for Qivomo, newest first. Each entry describes what changed from
 - Fixed editor scroll bleed, sluggish regular/properties switching, missing or bouncing close animations, and panel flicker on open.
 - Fixed camera getting stuck after re-anchor, scoped aiming jumping at edges, tap fire jumping sideways, slow camera movement being ignored, and high-performance cursor hotspot drift.
 - Fixed wheel selections blocked by the cursor, high-performance cursor stutter while the wheel is open, and same-key pointer close anomalies.
+- Fixed mapped keys doing nothing on some ColorOS / Android 17 devices where cursor clicks and drags still worked; touch injection now falls back to the virtual touchscreen when the system rejects it.
+- Fixed the combo key control's "Add combo key" accepting only a single key; multi-key combo capture works again.
 
 **Notes**
 
