@@ -6,12 +6,47 @@ Release history for Qivomo, newest first. Each entry describes what changed from
 
 ---
 
+## v1.5.2 — 2026-12-21
+
+**Added**
+
+- New **Wheel** control replacing the old D-pad: hold the trigger to open the wheel, move the mouse to pick a sector and release; supports hold / tap, persistent selection and multi-page flipping.
+- Wheel inner area supports cancel zone, direct tap and inner touch points; sector count, rotation, radius and inner radius are adjustable, with per-page shapes.
+- Sub-layouts become a **page tree** with multi-level pages, shared hotzones inherited from master containers, per-page pointer mode (show / hide / keep) and per-page exit keys.
+- New **tap hotzones**: click a region with the pointer to switch pages, with optional delay, tap pass-through and clearing upper pages as the new bottom.
+- New **exit hotzones**: tap the region or press the exit key to go up one level in the page tree; long-press the exit key to return to the regular layout.
+- New compatibility self-check and full diagnostic bundle covering page switches, hotzone hits, exit keys and pointer sessions.
+- New camera options (hold-limit re-anchor, regular cap, joystick hold-limit re-anchor, high-frequency camera subdivision); safety mode adds a pressure simulation toggle.
+
+**Improved**
+
+- Sub-layout editor is now a single-screen split view with an indented page tree, breadcrumb card page picker, nested scrolling and draggable / resizable hotzones.
+- Deleting a parent page promotes children one level; pages can be moved under another page with **Move to…** without losing hotzones or settings.
+- Exit hotzones only allow valid ancestor or back/home targets, with invalid choices greyed out and explained.
+- Joystick gains a lock key that holds the current direction and sprint gear; control detail panels are regrouped with segmented rows.
+- Bottom navigation sliders overshoot only once; overlay and list animations, scrolling and hover feedback are smoother.
+- Compatibility self-check is colour-coded with fewer false positives; device classification gains a two-column fallback.
+
+**Fixed**
+
+- Fixed sub-layout back order, duplicate switches on rapid taps, lost child levels when deleting a parent, and exit keys skipping pages.
+- Fixed editor scroll bleed, sluggish regular/properties switching, missing or bouncing close animations, and panel flicker on open.
+- Fixed camera getting stuck after re-anchor, scoped aiming jumping at edges, tap fire jumping sideways, slow camera movement being ignored, and high-performance cursor hotspot drift.
+- Fixed wheel selections blocked by the cursor, high-performance cursor stutter while the wheel is open, and same-key pointer close anomalies.
+
+**Notes**
+
+- Uses the same signing key as 1.5.1; upgrades from 1.4.6 onward install directly and keep profiles.
+- Old D-pad controls are dropped on upgrade and need to be re-added as Wheel controls.
+- v1.4.5 remains the oldest rollback target; rollback requires uninstalling and wipes local profiles.
+
 ## v1.5.1 — 2026-12-09
 
 **Improved**
 
 - The update-notes dialog scrolls now, so long notes can be read in full.
 - Updates are checked whenever you come back to the app, no restart needed.
+- Update downloads now come from GitHub, so you never get a .zip that needs renaming.
 - The gamepad diagram uses a new board, with every key position aligned more accurately.
 - Left and right sticks can each be set to four directions.
 - L3 / R3 are now their own spots on the small pills beside each stick.
