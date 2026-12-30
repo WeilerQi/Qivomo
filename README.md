@@ -8,9 +8,9 @@
 
 A local input-mapping tool for Android　·　No game-memory reading　·　No game files touched　·　Your data stays on-device
 
-[![Version](https://img.shields.io/badge/version-v1.5.2-4F7CAC?style=flat-square)](https://github.com/WeilerQi/Qivomo/releases)
+[![Version](https://img.shields.io/badge/version-v1.5.3-4F7CAC?style=flat-square)](https://github.com/WeilerQi/Qivomo/releases)
 [![Platform](https://img.shields.io/badge/Android-7.0%2B-3DDC84?style=flat-square&logo=android&logoColor=white)](#-requirements)
-[![Size](https://img.shields.io/badge/size-8.2%20MB-9C6ADE?style=flat-square)](https://github.com/WeilerQi/Qivomo/releases)
+[![Size](https://img.shields.io/badge/size-8.7%20MB-9C6ADE?style=flat-square)](https://github.com/WeilerQi/Qivomo/releases)
 [![License](https://img.shields.io/badge/license-proprietary%20%C2%B7%20local%20features%20free%20forever-555?style=flat-square)](#-about-this-repository)
 
 [**⬇️ Download the latest version**](https://github.com/WeilerQi/Qivomo/releases)　|　[Changelog](CHANGELOG.md)　|　[Disclaimer](DISCLAIMER.md)　|　[Report an issue](https://github.com/WeilerQi/Qivomo/issues)
@@ -25,7 +25,7 @@ A local input-mapping tool for Android　·　No game-memory reading　·　No g
 
 | Version | Size | Requires | Download |
 | --- | --- | --- | --- |
-| **v1.5.2** | 8.2 MB | Android 7.0+ | [**Download APK**](https://github.com/WeilerQi/Qivomo/releases/download/v1.5.2/Qivomo-v1.5.2.apk) |
+| **v1.5.3** | 8.8 MB | Android 7.0+ | [**Download APK**](https://github.com/WeilerQi/Qivomo/releases/download/v1.5.3/Qivomo-v1.5.3.apk) |
 
 > This release is the **Standard** build: it goes online only to check for updates and download the package, and the request carries nothing but the current version code.
 > A **Lite** build will be published separately; its permissions and network scope are described in its own release notes.
@@ -33,9 +33,11 @@ A local input-mapping tool for Android　·　No game-memory reading　·　No g
 > Only the signed release build is published. If a copy of Qivomo has been repackaged, re-signed or otherwise modified by a third party, it did not come from this project — do not install it.
 
 > ⚠️ **Upgrading from v1.4.5 to v1.4.6 requires a clean install.** v1.4.6 is signed with a new release key, and Android refuses to overwrite an app signed by a different key. Before uninstalling, export your configuration from the old build under **Settings → General → Export**; re-import it after installing v1.4.6.
-> From v1.4.6 onward every release shares the same key, so later upgrades install over the top as usual — **1.4.6 → 1.5.2 installs directly, and your profiles are kept**.
+> From v1.4.6 onward every release shares the same key, so later upgrades install over the top as usual — **1.4.6 → 1.5.4 installs directly, and your profiles are kept**.
 >
-> ⚠️ **v1.5.2 replaces the D-pad with the Wheel**: old D-pad controls are dropped on upgrade and need to be re-added as Wheel controls.
+> ⚠️ **v1.5.2 replaces the D-pad with the Wheel**: old D-pad controls are dropped on upgrade and need to be re-added as Wheel controls.  
+> ⚠️ **v1.5.3 rebuilds the joystick curves**: old four-step curves fall back to the new Default preset and should be re-selected or tuned again.  
+> ℹ️ The visual awareness engine and all its children are off by default and are an optional experimental feature.
 
 > On your phone, just tap the downloaded file to install. If Android warns about an unknown source, allow your browser or file manager to install unknown apps.
 > All previous builds are listed on the [**Releases page**](https://github.com/WeilerQi/Qivomo/releases).
@@ -64,6 +66,28 @@ It is only a translation layer — "press a key, produce a finger tap":
 
 ## 🎯 Features
 
+### 1.5.4 highlights
+
+- **Full English localization sweep**: filled every missing dictionary entry (663 new entries) across the compatibility self-check, control details, settings, keyboard / gamepad test and calibration, tuning import, visual awareness help and service / ADB error messages.
+- **No more hard-coded Chinese in dynamic text**: timers, counters, coordinates, notifications, error messages, hotzone names and auto-generated names now go through translatable templates; auto-generated names in Chinese profiles are recognized and translated in English mode too.
+- **Dynamic labels covered**: enum options, calibration area presets, keyboard / gamepad key names, tuning import groups and fields, and all ten sections of the Disclaimer now have English text.
+- **Verified**: static scan reports 0 missing translation keys across 2,700+ translation calls, 0 English values containing Chinese, and 0 placeholder mismatches.
+
+### 1.5.3 build 1301 highlights
+
+- **Six joystick curves**: Default, Delayed input, Instant response, High performance, Balanced and Custom, with a draggable curve grid and centre / edge sliders; old four-step curves fall back to Default.
+- **Sprint key tap-to-latch**: besides hold-to-sprint, tap once to keep sprinting and tap again to stop, with an optional empty-hand start.
+- **Tap / hold split on one key**: one key can do different things on tap and hold, with a 100 ms default and 50 ms minimum, for both tap and hold controls.
+- **Cycle items by key**: separate Previous / Next bindings for mouse-wheel actions, and direct per-slot keys for swipe-control item bars, one slot per press.
+- **Swipe upgrades**: combo-key triggers, A→B endpoint snap (control or free coordinates), and hold-at-start / pause-at-end options.
+- **Smoother camera**: continuous camera overscroll reduces edge re-anchoring, plus exponential acceleration and wheel easing; edge re-anchor defaults on and the refresh camera key defaults to left mouse button.
+- **Profiles carry the full feel**: import tuning by group or field from share codes and JSON, see which profile owns the current settings and copy the feel to other profiles.
+- **Layout picker before launch**: when a game has several layouts, choose one first, grouped into My layouts / Downloaded layouts.
+- **Keyboard and gamepad calibration**: board layouts, live key test, usage / conflict stats, per-device calibration; automated gamepad axis detection with a four-step wizard for non-standard pads.
+- **Read-only mouse overview**: a top-down mouse diagram with side buttons in their real places and hover highlighting.
+- **Visual awareness engine (optional, off by default)**: load screens, ultimate camera-lock recovery and automatic pointer show / hide live in one group with a master switch and local calibration presets; turning it off greys child items out while keeping their values. Tuned mostly on Genshin Impact and may misfire in other games.
+- **Clearer errors and pointer behaviour**: incomplete share codes show a specific red reason with one shake and a haptic tick; the pointer always reappears from the screen centre.
+
 ### Mapping engine
 
 - **Native daemon, no root**: once Shizuku grants access, `qivomod` is deployed and reads `/dev/input` as `shell`, bypassing the restrictions Android places on third-party apps reading peripherals
@@ -85,8 +109,8 @@ It is only a translation layer — "press a key, produce a finger tap":
 | Category | What you can tune |
 | --- | --- |
 | 🖱️ Mouse | Sensitivity (global plus per-axis X/Y, 0.2x–3.0x), polling rate (auto / 125–1000 Hz / unlimited), smoothing (4 levels), acceleration curve (off / linear / non-linear) |
-| ⌨️ Keyboard | Repeat delay (100–1500 ms), repeat rate (5–60 per second), long-press threshold (150–2000 ms) |
-| 🎮 Gamepad | Brand detection (Xbox / Nintendo / Sony / Flydigi / BETOP / 8BitDo and more), stick dead zone, outer-ring sensitivity, response curve (linear / ease-in / ease-out / S-curve), trigger threshold |
+| ⌨️ Keyboard | Five board layouts (104 / 87 / 75 / 65 / 60), live key test and calibration, usage / conflict stats, per-device calibration; rapid tap and hold timing live in each control's detail panel |
+| 🎮 Gamepad | Automatic axis-layout detection with a four-step calibration wizard, six joystick curve presets (Default / Delayed input / Instant response / High performance / Balanced / Custom), dead zone, outer-ring sensitivity, trigger threshold |
 | 📡 Device status | Scans input devices automatically and **lists only real external hardware** (on-board nodes such as the fingerprint reader and power key are filtered out by a name blacklist plus `InputDevice.isExternal()`), showing name, connection type (wired / Bluetooth / 2.4 GHz) and battery level |
 
 Every parameter **takes effect immediately while mapping is running** — no restart needed.
@@ -101,6 +125,7 @@ Every parameter **takes effect immediately while mapping is running** — no res
 
 ### Sharing configurations
 
+- **Profiles carry the full feel**: JSON and share codes can include mouse / keyboard / gamepad / safety-mode settings; import them by group or by individual field, or copy the current feel to other profiles
 - **JSON import/export**: the full structure, including app bindings, is preserved
 - **Share code**: export as a single line of text (`QVM.xxxxx`) and paste it to import; the old `KM1.` prefix is still accepted
 - Profiles, settings and logs stay **on your device**; the current build collects and uploads none of them
@@ -176,7 +201,7 @@ Qivomo gets shell access through Shizuku. **Root is not required.**
 
 ## 🔒 Network & privacy
 
-- **Standard (current, v1.5.2)**: goes online only to check for updates and download the package — the request carries the current version code, no device identifiers or account. No other network requests are made.
+- **Standard (current, v1.5.3)**: goes online only to check for updates and download the package — the request carries the current version code, no device identifiers or account. No other network requests are made.
 - **Lite (published separately)**: aimed at the smallest possible permission set; see its own release notes for the exact scope.
 - **Data**: neither build collects or uploads profiles, settings, logs or usage data. Update packages are checked (sha256 + signature) before the system installer opens.
 - **Later**: existing local features stay free and will never be paywalled. Any future online service (cloud sync, online sharing) will be optional, explained separately and consented to separately.
@@ -255,8 +280,12 @@ Existing local features will stay free and will never be paywalled. If a future 
 
 ## 🗓️ Recent changes
 
+**v1.5.3** — 2026-12-31  
+Rebuilt joystick curves with six presets and draggable grid; sprint key gains tap-to-latch and empty-hand start; new tap / hold split on one key, key-based item cycling, swipe combo triggers and endpoint snap, continuous camera overscroll, exponential acceleration and wheel easing. Profiles can carry the full feel with per-field import, and games with several layouts ask which one to launch. Keyboard settings gain board diagrams, live testing and calibration; gamepads gain axis auto-detection and a four-step calibration wizard; a read-only mouse overview is added; floating-ball settings match the main app. The visual awareness engine is merged into an off-by-default experimental group with a master switch. Also fixes mixed finger/mouse input freezing the camera and WASD, pointer sessions not ending after pointer clicks, gamepad axis mis-detection and unclear share-code errors.
+
 **v1.5.2** — 2026-12-21  
-A new **Wheel** control replaces the D-pad: adjustable sectors, rotation, radius and inner radius, with cancel zone, direct tap and inner hotspots plus up to 20 pages with per-page shapes; offset, inner and flip points can be dragged and resized. Sub-layouts are now a **page tree** with multi-level pages, shared master hotzones, tap and exit hotzones, per-page pointer modes and exit keys. Adds hold-limit camera re-anchoring, joystick hold-limit re-anchoring, high-frequency camera subdivision, compatibility self-check and a full diagnostic bundle; fixes camera not following after re-anchor, scoped aiming jumping at edges, wheel taps blocked by the cursor, and sub-layout navigation order.
+A new **Wheel** control replaces the D-pad: adjustable sectors, rotation, radius and inner radius, with cancel zone, direct tap and inner hotspots plus up to 20 pages with per-page shapes; offset, inner and flip points can be dragged and resized. Sub-layouts are now a **page tree** with multi-level pages, shared master hotzones, tap and exit hotzones, per-page pointer modes and exit keys. Adds hold-limit camera re-anchoring, joystick hold-limit re-anchoring, high-frequency camera subdivision, compatibility self-check and a full diagnostic bundle; fixes camera not following after re-anchor, scoped aiming jumping at edges, wheel taps blocked by the cursor, and sub-layout navigation order.  
+This release (build 1009) also fixes mapped keys doing nothing on some ColorOS / Android 17 devices where the cursor still worked, and the combo key control's "Add combo key" accepting only a single key.
 
 **v1.5.1** — 2026-12-09  
 New line-art board for the gamepad diagram, all 19 hotspots re-measured from the artwork; L3 / R3 split into their own hotspots, each stick bindable per direction; tap empty space to clear the selection; a spinning ring while calibrating waits for input; the wizard now walks through every button and can be finished early. Fixed: Settings jumping to the activation page on empty taps, an unknown device listed under mouse, LB / RB filling up like a water level.
@@ -290,7 +319,7 @@ Please search existing issues before opening a new one. To make a report actiona
 | Required | Details |
 | --- | --- |
 | Device and OS | e.g. Pixel 8 / Android 15 |
-| Qivomo version | Shown under Settings → About, e.g. `v1.5.2` |
+| Qivomo version | Shown under Settings → About, e.g. `v1.5.3` |
 | Shizuku version and how it was started | Wireless debugging / ADB / root |
 | Steps to reproduce | Which screen, what you tapped, what you expected, what happened |
 | Logs | Settings → General → Debugging → show key event log, screenshot is enough |
