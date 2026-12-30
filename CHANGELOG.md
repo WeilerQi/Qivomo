@@ -6,6 +6,64 @@ Release history for Qivomo, newest first. Each entry describes what changed from
 
 ---
 
+## v1.5.3 — 2026-12-31
+
+**Added**
+
+- **Profiles now carry the full feel**: share codes and JSON exports can include mouse, keyboard, gamepad and safety-mode settings. When importing, pick exactly which groups and fields to take — mouse / keyboard / gamepad / safety mode — so someone else's tuning never overwrites yours wholesale.
+- **Tuning ownership and copying**: Settings shows which profile owns the current tuning and saves changes back automatically; you can copy the current feel to other profiles, and new profiles inherit the last feel used for that game.
+- **Choose a layout before launch**: when a game has several layouts, pick one before it starts, grouped into My layouts / Downloaded layouts. Edit and delete pickers use the same grouping.
+- **Rebuilt joystick curves**: six presets — Default, Delayed input, Instant response, High performance, Balanced and Custom — with a draggable curve grid, centre / edge sliders and hover readouts; dragging any point switches to Custom.
+- **Joystick sprint key**: alongside Hold to sprint, a new Tap to latch mode: tap the sprint key once to keep sprinting, tap again to stop. Empty-hand start lets you tap sprint with no direction held to run straight ahead.
+- **Cycle items with keys**: mouse-wheel actions gain separate Previous / Next item bindings; swipe-control item bars support direct per-slot keys, one slot per press, up to 20 slots.
+- **Tap / hold split on one key**: the same key can do one thing on a tap and another on a hold (e.g. right-click tap to aim, hold for over-the-shoulder aim). Works for both tap and hold controls; the threshold defaults to 100 ms and can go down to 50 ms, so holding doesn't fire the tap action first.
+- **Swipe control upgrades**: combo-key triggers, A→B endpoint snap (to a control or free coordinates), and optional hold at the start / pause at the end for charging, dragging or precise drops.
+- **Continuous camera overscroll and smoother camera**: touch points can extend beyond the screen edge after hitting it, reducing re-anchors and centring stutters; new exponential acceleration and wheel easing options; edge re-anchor is on by default and the refresh camera key defaults to the left mouse button.
+- **Rebuilt keyboard settings**: data-driven boards for 104 / 87 / 75 / 65 / 60 layouts, live key testing and calibration, usage / conflict stats and per-device calibration. You can capture raw keys without calibrating first; calibration uses only the keys you actually press, with no built-in brand assumptions.
+- **Gamepad axis auto-detection and calibration wizard**: axes are identified by physical traits (centre-resting sticks vs. triggers), so non-standard pads no longer assume LT = Z / RT = RZ. If auto-detection fails, follow the wizard: push the two sticks and pull the two triggers; the result can be reverted in Settings.
+- **Read-only mouse overview**: a top-down diagram of a real mouse with side buttons in their proper places; hovering the mouse highlights the matching button.
+- **Floating-ball settings match the main app**: keyboard, gamepad and general settings inside the floating ball use the same content and state as the main app. Edit panels and sub-layout dialogs now fit landscape phones better, with a two-column layout.
+- **Touch output mode switch**: Auto, Mouse only, and Finger + mouse, for devices that behave differently; while the keyboard is exclusively captured, the system IME takes over when it appears and gives control back when dismissed, so typing doesn't fire mapped keys.
+- **Visual awareness engine (experimental, off by default)**: load screens, ultimate camera-lock recovery and automatic pointer show / hide are gathered into one group with a master switch. Everything is off by default; turning the master switch off keeps child values and greys them out. Once enabled, local calibration presets (centre / right / left / full screen) help record a baseline from familiar screens. It is tuned mostly on Genshin Impact so far and may misfire in other games — turn the master switch off if it does. Leaving it off doesn't affect manually tuned settings.
+- **Clearer import errors**: an incomplete share code, missing prefix or damaged content marks the field red with a specific reason; the red message shakes once with a system haptic tick, and no redundant toast is shown.
+
+**Improved**
+
+- The pointer resets to the screen centre every time it goes from hidden to visible instead of restoring the last parked position; a pointer already on screen is not pulled back. The gamepad cursor also starts from centre each time.
+- Multi-bind and simultaneous rapid-tap dispatch are more stable; taps are staggered, so the pointer, joystick and clicks lag less.
+- High-performance pointer dragging feels more responsive on 120 Hz displays, and hotspot drift is fixed.
+- Wheel scrolling eases according to the screen refresh rate; dialogs and lists scroll more smoothly and long lists fade at the edges.
+- Exclusive keyboard typing: the system IME only takes over while its controls are visible and releases when closed; the in-game "add input method" control and tapping an input field follow the same rule.
+- The control detail panel, target picker and two-column sub-layout editor gain proper morph, bounce, fade and smooth scrolling; the breadcrumb header stays fixed and page switches no longer flash.
+- Gamepad key testing and calibration are merged; physical keys show even when the mapping service is running but mapping hasn't started; the device list distinguishes Bluetooth mice, keyboards and touchpads, with more accurate connection type and battery.
+- The profile card's Edit / Delete hit area spans the full card height; the feel list shows app icons and drops hard-to-read package names.
+- The support reminder is a separate explanatory dialog; payment options only appear after you confirm.
+
+**Fixed**
+
+- **Full English localization**: compatibility self-check, control details, settings, keyboard / gamepad test and calibration, tuning import, visual awareness help, service notifications and ADB errors now have English text.
+- **Dynamic text is translated**: timers, counters, coordinates, hotzone names and auto-generated names switch to English too.
+- **Dynamic labels covered**: enum options, calibration area presets, key names, tuning import groups and fields, and the full Disclaimer.
+
+- Closing a tap hotzone, action area or screen hotzone with the pointer now ends the pointer session on every click path, instead of leaving it open so the next press of the toggle closes and reopens the screen.
+- Fixed some gamepads reporting the right stick as triggers (pushing the right stick kept aiming and firing), and mouse movement being misread as the left stick.
+- Fixed B on some pages triggering Back, leftover gamepad keys after disconnect, and failed calibration on non-standard axis layouts.
+- Fixed occasional freezes where mixing finger and mouse input stopped the camera and WASD joystick; fixed camera lock-ups after tapping on some virtual-touchscreen devices.
+- Fixed the visual engine, when enabled, failing to show the pointer if the mouse is moved as a map opens (showing only an "awareness takeover" hint), and occasionally not hiding it when a screen closes.
+- Fixed edit-mode clicks landing on the wrong control, hover highlighting the old position, a flash at the bottom when a sub-layout closes, and missing bottom buttons in the detail panel.
+- Fixed wheel scrolling bleeding through the import panel, expanding one tree row collapsing another, and dialogs jumping a whole row per wheel notch.
+- Fixed the gamepad Menu (≡) key not lighting up in the key overview or working after calibration.
+- Fixed false "Root · activated" / mapping-service activation states where the floating ball and pointer never appeared.
+- Fixed share-code errors showing only a generic message and Next doing nothing without telling you why.
+
+**Notes**
+
+- Signed with the same key as 1.5.2: **upgrades from 1.4.6 onward install directly and keep your profiles**.
+- Old four-step joystick curves fall back to the new **Default** preset after upgrading; the old saved curve values are no longer used and can be re-selected or tuned in Custom.
+- The visual awareness engine and all its children are off by default; turning the master switch off keeps child values and greys them out. It is best validated on Genshin Impact only and may misjudge other games — it is optional.
+- Since v1.5.2 the old D-pad has been replaced by the Wheel; profiles coming from older builds still need to re-add Wheel controls.
+- v1.4.5 remains the oldest rollback target; rolling back requires uninstalling and wipes local profiles.
+
 ## v1.5.2 — 2026-12-21
 
 **Added**
